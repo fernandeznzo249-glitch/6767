@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>มีอะไรจะสารภาพ...</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .box {
+            background: #181818;
+            border: 1px solid #333;
+            padding: 35px 25px;
+            border-radius: 16px;
+            width: 80%;
+            max-width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+
+        h2 { font-size: 20px; margin-bottom: 15px; color: #ffffff; }
+        p { font-size: 14px; color: #aaaaaa; line-height: 1.6; margin-bottom: 25px; }
+
+        .btn {
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* ส่วนของช่องพิมพ์ข้อความลับ (ซ่อนไว้ตอนแรก) */
+        #replySection {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px dashed #333;
+            padding-top: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: white;
+            padding: 10px;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            font-size: 14px;
+            margin-bottom: 12px;
+            resize: none;
+            outline: none;
+        }
+
+        textarea:focus { border-color: #00d2ff; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- หน้าที่ 1: ล่อให้กด -->
+        <div id="step1">
+            <h2>มีอะไรจะสารภาพ...</h2>
+            <p>คุยกันมาสักพักแล้ว อยากบอกเรื่องนี้ให้รู้สักที</p>
+            <button class="btn" onclick="reveal()">กดอ่านเลย</button>
+        </div>
+
+        <!-- หน้าที่ 2: หักมุม + ช่องให้เขาพิมพ์กลับมาหาเรา -->
+        <div id="replySection">
+            <h2 style="color: #00d2ff;">ไม่มีอะไรหรอก พูดเล่นเฉย ๆ 😜</h2>
+            <p>แกล้งเฉย ๆ ไม่ต้องตกใจ...<br>แต่ถ้าเธอมีอะไรอยากบอกเรา พิมพ์ไว้ข้างล่างนี้ได้นะ (ส่งตรงถึงเราคนเดียว)</p>
+            
+            <!-- 🚨 เอาลิงก์ Formspree มาวางแทนที่ข้อความภาษาไทยในช่อง action ด้านล่างนี้ครับ -->
+            <form action="https://formspree.io/f/mkjrewqy" method="POST">
+                <textarea name="message" placeholder="พิมพ์สิ่งที่อยากบอกตรงนี้..." required></textarea>
+                <button type="submit" class="btn" style="background: #00d2ff;">ส่งข้อความลับ 📩</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function reveal() {
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('replySection').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
